@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "chalinze-steel-mills",
+  "account_id": "4e18d12872606a1eb2e4e89c6391be8d",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-05",
   "compatibility_flags": ["nodejs_compat"],
@@ -14,7 +15,7 @@
     {
       "binding": "DB",
       "database_name": "chalinze-steel-mills",
-      "database_id": "df36e9ae-dad2-4606-aceb-9e7d7408d9d6",
+      "database_id": "032931fc-1b3f-409a-a923-a469f887528d",
       "migrations_dir": "migrations"
     }
   ],
