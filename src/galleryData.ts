@@ -58,8 +58,8 @@ export const manufacturingGallery: readonly GalleryItem[] = [
   },
   {
     title: "Billet bundle",
-    category: "Planned product",
-    description: "Steel billets are a downstream product, not the upstream output; downstream production is not yet in operation. The photograph is reproduced from the supplied website document and is not verified as a photograph of Chalinze production.",
+    category: "Steel billet",
+    description: "Steel billets are the designed steel product of the integrated iron ore mining and manufacturing investment. This illustrative photograph is reproduced from supplied website materials; the pictured bundle's origin and specifications are not verified.",
     technical: "The source does not identify this pictured bundle’s grade, dimensions, length or manufacturer. Use the product selector for the two documented nominal cross-sections.",
     status: "Illustrative billet image",
     image: "/assets/images/billet-bundle-concept.webp",
@@ -116,7 +116,7 @@ export const applicationGallery: readonly GalleryItem[] = [
   },
   {
     title: "Energy, mining & industry",
-    category: "Potential customer segment",
+    category: "Future market application",
     description: "Energy projects, mining and mineral processing, manufacturing, fabrication and engineering are potential steel-demand areas.",
     technical: "These are target applications only. No named buyer, contract or supply record was supplied.",
     status: "Potential application",

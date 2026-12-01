@@ -241,7 +241,7 @@ function ProcessJourney({ stages, stageImages }: { stages: ManufacturingStage[];
   return (
     <section className="production-journey section-pad" id="production-journey">
       <div className="section-index">02 / UPSTREAM · MINE TO METALLURGICAL-GRADE RAW MATERIALS</div>
-      <div className="manufacturing-section-heading"><div><span className="manufacturing-label">UPSTREAM PRODUCTION · IRON ORE TO PREPARED IRON-BEARING MATERIALS</span><h2>Six stages.<br /><em>One feedstock.</em></h2></div><p>{stages[0]?.description ? "Explore the proposed upstream chain from mineral extraction to quality-controlled iron-bearing feedstock. These prepared materials are the planned upstream output that supplies downstream ironmaking; ironmaking, steelmaking, billets and finished steel products are downstream and are not yet in operation at Chalinze." : ""}</p></div>
+      <div className="manufacturing-section-heading"><div><span className="manufacturing-label">INTEGRATED PRODUCTION · IRON ORE TO STEEL BILLETS</span><h2>Six stages.<br /><em>One feedstock.</em></h2></div><p>{stages[0]?.description ? "Explore the iron-ore mining and preparation stages that support integrated ironmaking, steelmaking and billet casting. Chalinze Steel Mills Ltd will focus exclusively on iron ore mining and steel billet manufacturing." : ""}</p></div>
       <ProductionFlow stages={stages} selected={selectedIndex} onSelect={setSelectedIndex} />
       <div className={`process-detail-layout${expanded ? " is-fullscreen" : ""}`}>
         <div className="process-scene-column">
@@ -281,7 +281,7 @@ function QualityJourney({ quality, stages }: { quality: ManufacturingContent["qu
   const active = quality[selected];
   return <section className="quality-journey section-pad" id="quality">
     <div className="section-index">03 / A PROCESS-WIDE SYSTEM</div>
-    <div className="manufacturing-section-heading"><div><span className="manufacturing-label">UPSTREAM QUALITY CONTROL</span><h2>Quality follows<br /><em>the feedstock.</em></h2></div><p>Quality planning covers material characterization, particle sizing, beneficiation, moisture management and dispatch traceability. Billet inspection belongs to downstream steelmaking and is not presented as an operating Chalinze capability.</p></div>
+    <div className="manufacturing-section-heading"><div><span className="manufacturing-label">INTEGRATED PROJECT QUALITY</span><h2>Quality follows<br /><em>the material.</em></h2></div><p>Quality planning covers material characterisation, particle sizing, beneficiation, moisture management, steelmaking and billet inspection across the integrated mine-to-billet process.</p></div>
     <div className="quality-pathway">{quality.map((item, index) => <button key={item.stageId} type="button" className={`quality-pathway-step${selected === index ? " is-active" : ""}`} aria-pressed={selected === index} onClick={() => setSelected(index)}><span>{String(index + 1).padStart(2, "0")}</span><strong>{item.title}</strong><i aria-hidden="true" /></button>)}</div>
     <div className="quality-detail">
       <div className="quality-instrument" aria-hidden="true"><div className="quality-instrument-screen"><i /><b /><span /></div><div className="quality-instrument-stand" /><div className="quality-sample" /></div>
@@ -294,7 +294,7 @@ function BilletShowcase({ billet }: { billet: ManufacturingContent["billet"] }) 
   const [dimensionIndex, setDimensionIndex] = useState(0);
   const dimension = billet.dimensions[dimensionIndex];
   return <section className="billet-showcase" id="steel-billets">
-    <div className="billet-showcase-copy"><div className="section-index">04 / DOWNSTREAM PRODUCT · NOT YET PRODUCED</div><ProjectStatus>DOWNSTREAM · NOT YET IN OPERATION</ProjectStatus><h2>Steel<br /><em>billets.</em></h2><p>{billet.description}</p>
+    <div className="billet-showcase-copy"><div className="section-index">04 / CORE PROJECT PRODUCT</div><ProjectStatus>INTEGRATED OUTPUT · 1.0 MTPA</ProjectStatus><h2>Steel<br /><em>billets.</em></h2><p>{billet.description}</p>
       <div className="billet-dimension-selector" aria-label="Project-document billet cross-sections">{billet.dimensions.map((item, index) => <button key={item.label} type="button" className={index === dimensionIndex ? "is-selected" : ""} aria-pressed={index === dimensionIndex} onClick={() => setDimensionIndex(index)}><span>{item.label}</span><small>{item.status}</small></button>)}</div>
       <p className="billet-specification-note">{billet.specificationNote}</p>
       <Link className="button button-orange" to="/contact">Request product information <ArrowUpRight size={15} /></Link>
@@ -318,17 +318,17 @@ function DownstreamValueChain({ products }: { products: ManufacturingContent["do
   const primaryProducts = products.filter((item) => primaryRolledProductIds.has(item.id));
   const secondaryProducts = products.filter((item) => !primaryRolledProductIds.has(item.id));
   const productGroups = [
-    { id: "primary", title: "A. Primary downstream products — steel rolling (upstream impact)", description: "Potential products rolled directly from billets at separate downstream facilities. These do not form part of Chalinze's planned operation.", products: primaryProducts },
-    { id: "secondary", title: "B. Secondary downstream products — further processing (upstream impact)", description: "Products made from primary rolled products; they do not necessarily use billets directly.", products: secondaryProducts },
+    { id: "primary", title: "Steel rolling opportunities", description: "Future market participants may convert billets into rebar, wire rods, structural sections and other rolled products.", products: primaryProducts },
+    { id: "secondary", title: "Further steel-processing opportunities", description: "Independent manufacturers may further process rolled products into wire, mesh, fasteners and other finished goods.", products: secondaryProducts },
   ].filter((group) => group.products.length > 0);
   const selectedGroup = primaryRolledProductIds.has(selected?.id ?? "") ? "primary" : "secondary";
   return <section className="downstream-section section-pad" id="downstream">
-    <div className="section-index">05 / UPSTREAM IMPACT · DOWNSTREAM OPPORTUNITY</div>
-    <div className="manufacturing-section-heading"><div><span className="manufacturing-label">IMPACT OF UPSTREAM · DOWNSTREAM OPPORTUNITY (NOT YET IN OPERATION)</span><h2>From prepared feedstock<br />to <em>finished steel.</em></h2></div><p>Chalinze Steel Mills Ltd is developing the upstream foundation that prepares iron-bearing feedstock. In the proposed integrated value chain, this feedstock could supply later ironmaking, steelmaking and continuous casting, followed by rolling and further processing at downstream facilities. These examples show potential industrial impact; they are not current production or a confirmed commitment to operate every downstream facility.</p></div>
+    <div className="section-index">05 / SEPARATE DOWNSTREAM OPPORTUNITY</div>
+    <div className="manufacturing-section-heading"><div><span className="manufacturing-label">FUTURE INDUSTRIAL MANUFACTURING OPPORTUNITIES</span><h2>From steel billets<br />to <em>finished products.</em></h2></div><p>Further downstream conversion of steel billets into rebar, structural steel and other finished steel products falls outside the scope of the proposed investment and represents a separate industrial manufacturing opportunity for future market participants.</p></div>
     <div className="value-chain-diagram">
       <div className="value-chain-primary"><span>UPSTREAM · MINE TO METALLURGICAL-GRADE RAW MATERIALS (CHALINZE PLANNED CORE)</span><div className="value-chain-stages">{["Iron ore mining", "Crushing & screening", "Beneficiation", "Dewatering & handling", "Agglomeration", "Stockpiling & dispatch"].map((item, index) => <span key={item}><i>{String(index + 1).padStart(2, "0")}</i>{item}</span>)}</div><strong>PLANNED UPSTREAM OUTPUT · IRON-BEARING RAW MATERIALS</strong></div>
       <div className="value-chain-boundary"><i /><strong>UPSTREAM OUTPUT<br />PREPARED IRON-BEARING FEEDSTOCK</strong><i /></div>
-      <div className="value-chain-downstream"><span>IMPACT OF UPSTREAM · DOWNSTREAM (NOT YET IN OPERATION)</span><div><span>IRON-BEARING FEEDSTOCK</span><ArrowRight size={19} /><strong>IRONMAKING · STEELMAKING<br />&amp; CASTING</strong></div><b>BILLETS → ROLLING → FINISHED STEEL</b></div>
+      <div className="value-chain-downstream"><span>SEPARATE MANUFACTURING OPPORTUNITY</span><div><span>STEEL BILLETS</span><ArrowRight size={19} /><strong>REBAR · STRUCTURAL STEEL<br />&amp; OTHER PRODUCTS</strong></div><b>FOR FUTURE MARKET PARTICIPANTS</b></div>
     </div>
     <div className="downstream-product-layout">
       <div className="downstream-product-catalog">{productGroups.map((group) => <section key={group.id} aria-labelledby={`downstream-${group.id}-heading`}>
@@ -337,7 +337,7 @@ function DownstreamValueChain({ products }: { products: ManufacturingContent["do
       </section>)}</div>
       {selected && <article className="downstream-product-detail" id="downstream-product-panel" role="tabpanel" aria-labelledby={`downstream-product-tab-${selected.id}`}>
         <div className="downstream-model"><ProductModel model={selected.model} title={`Representative conceptual illustration of ${selected.name}`} /><span>ILLUSTRATIVE MODEL · NOT A CHALINZE PRODUCT</span></div>
-        <div className="downstream-product-copy"><span className="manufacturing-label">UPSTREAM IMPACT · {selectedGroup === "primary" ? "PRIMARY DOWNSTREAM ROLLED PRODUCT" : "SECONDARY DOWNSTREAM PROCESSED PRODUCT"}</span><h3>{selected.name}</h3><p>{selected.description}</p><dl><div><dt>Typical application</dt><dd>{selected.applications}</dd></div><div><dt>Related industries</dt><dd>{selected.industries}</dd></div></dl><p className="downstream-boundary-note">These are illustrative downstream industry products enabled by the wider iron-and-steel value chain. They are not confirmed Chalinze products or operating capabilities; the upstream feedstock and downstream plant specifications remain subject to project definition.</p></div>
+        <div className="downstream-product-copy"><span className="manufacturing-label">SEPARATE OPPORTUNITY · {selectedGroup === "primary" ? "STEEL ROLLING" : "FURTHER PROCESSING"}</span><h3>{selected.name}</h3><p>{selected.description}</p><dl><div><dt>Typical application</dt><dd>{selected.applications}</dd></div><div><dt>Related industries</dt><dd>{selected.industries}</dd></div></dl><p className="downstream-boundary-note">These products are outside Chalinze Steel Mills Ltd’s proposed investment scope and represent independent opportunities for future manufacturers.</p></div>
       </article>}
     </div>
   </section>;
@@ -354,7 +354,7 @@ function SupportingManufacturing({ content }: { content: ManufacturingContent })
       <div className="sustainability-cards">{content.sustainability.map((item, index) => <article key={item.title}><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{item.title}</h3><p>{item.detail}</p></div></article>)}</div>
     </section>
     <section className="manufacturing-industries section-pad" id="applications">
-      <div className="section-index">08 / POTENTIAL IMPACT OF THE UPSTREAM FOUNDATION</div><div className="manufacturing-section-heading"><div><span className="manufacturing-label">DOWNSTREAM CUSTOMER INDUSTRIES</span><h2>Steel for<br /><em>Various Sectors</em></h2></div><p>These are potential industry applications of future downstream steel products that the integrated value chain could support—not named customers, secured supply agreements or existing operating relationships.</p></div>
+      <div className="section-index">08 / FUTURE MARKET PARTICIPANTS</div><div className="manufacturing-section-heading"><div><span className="manufacturing-label">SEPARATE DOWNSTREAM OPPORTUNITY</span><h2>Independent steel<br /><em>manufacturing.</em></h2></div><p>Further downstream conversion of steel billets into rebar, structural steel and other finished steel products falls outside the scope of the proposed investment and represents a separate industrial manufacturing opportunity for future market participants.</p></div>
       <div className="industry-grid">{content.industries.map((item, index) => <article key={item.title}><span>0{index + 1} / INDUSTRY</span><h3>{item.title}</h3><p>{item.detail}</p></article>)}</div>
     </section>
   </>;
@@ -403,7 +403,7 @@ export function ManufacturingExperience() {
   return <main className="manufacturing-page">
     <ManufacturingHero content={content} />
     <nav className="manufacturing-subnav" aria-label="Manufacturing sections">
-      <a href="#production-journey">Upstream production</a><a href="#quality">Quality assurance</a><a href="#steel-billets">Steel billets (downstream)</a><a href="#downstream">Downstream products</a><a href="#infrastructure">Infrastructure</a>
+      <a href="#production-journey">Iron ore preparation</a><a href="#quality">Quality assurance</a><a href="#steel-billets">Steel billets</a><a href="#downstream">Separate opportunities</a><a href="#infrastructure">Infrastructure</a>
     </nav>
     {contentError && <p className="manufacturing-content-warning" role="status">{contentError}</p>}
     <section className="manufacturing-overview section-pad">

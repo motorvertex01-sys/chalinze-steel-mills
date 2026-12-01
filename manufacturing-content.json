@@ -1,8 +1,8 @@
 {
-  "eyebrow": "Integrated iron & steel value chain · planned upstream development",
-  "headline": "FROM TANZANIAN IRON ORE TO METALLURGICAL-GRADE RAW MATERIALS",
-  "introduction": "Chalinze Steel Mills Ltd is developing an integrated upstream operation that transforms Tanzania's Run-of-Mine (ROM) iron ore into carefully prepared, quality-controlled iron-bearing materials — calibrated lump ore, beneficiated iron ore concentrate, sinter feed and iron ore pellets — that form the essential foundation for downstream ironmaking and steel production.",
-  "valueStatement": "The upstream operation is designed to establish a reliable, consistent and quality-controlled raw-material supply. Downstream ironmaking, steelmaking and steel products are the intended impact of this upstream investment; they are not yet in operation at Chalinze Steel Mills Ltd.",
+  "eyebrow": "Integrated iron ore mining & steel billet manufacturing",
+  "headline": "FROM TANZANIAN IRON ORE TO STEEL BILLETS",
+  "introduction": "Chalinze Steel Mills Ltd will focus exclusively on integrated iron ore mining and steel billet manufacturing. The proposed investment connects mining and ore preparation with ironmaking, steelmaking and continuous casting to produce 1.0 million tonnes of steel billets per annum as one integrated development.",
+  "valueStatement": "Chalinze Steel Mills Ltd will focus exclusively on integrated iron ore mining and steel billet manufacturing. Further downstream conversion of steel billets into rebar, structural steel and other finished steel products falls outside the scope of the proposed investment and represents a separate industrial manufacturing opportunity for future market participants.",
   "stages": [
     {
       "id": "iron-ore-mining",
@@ -102,7 +102,7 @@
       "technical": "No stockpile capacity, sampling standard, product specification, logistics partner or delivery schedule has been verified.",
       "hotspots": [
         { "label": "Sampling & quality control", "detail": "Sampling and laboratory analysis support consistent feedstock quality; no standard or result is asserted." },
-        { "label": "Dispatch boundary", "detail": "Dispatch marks the upstream output boundary. Downstream ironmaking and steelmaking are not yet in operation at Chalinze." }
+        { "label": "Integrated process handoff", "detail": "Prepared iron-bearing materials move from ore preparation into ironmaking within the integrated steel-billet manufacturing process." }
       ],
       "scene": "inspection"
     }
@@ -117,12 +117,12 @@
   ],
   "billet": {
     "name": "Steel billets",
-    "description": "Steel billets are a downstream product, produced by downstream ironmaking, steelmaking and continuous casting. Chalinze Steel Mills Ltd has not started downstream production: billets are shown as the intended downstream output that the planned upstream iron-bearing feedstock is designed to supply.",
+    "description": "Steel billets are the designed steel product of the integrated iron ore mining and manufacturing investment. The project connects ore preparation with ironmaking, steelmaking and continuous casting. Further billet conversion into rebar, structural steel and other finished steel products is outside the proposed investment and represents a separate opportunity for future market participants.",
     "dimensions": [
       { "label": "130 × 130 mm", "width": 130, "height": 130, "status": "Project-document reference · final engineering confirmation required" },
       { "label": "150 × 150 mm", "width": 150, "height": 150, "status": "Project-document reference · final engineering confirmation required" }
     ],
-    "specificationNote": "Grades, chemistry, length, weight, tolerances, standards, production volumes and availability have not been supplied. Cross-sections require final engineering confirmation. Downstream production is not yet in operation."
+    "specificationNote": "Grades, chemistry, length, weight, tolerances, standards, production volumes and availability remain subject to final engineering confirmation."
   },
   "downstream": [
     { "id": "reinforcement-bars", "name": "Reinforcement steel bars (rebar)", "description": "Rebar is a primary downstream product made by rolling billet feedstock into reinforcing bars for reinforced-concrete construction.", "applications": "Buildings, bridges, roads, dams and other infrastructure.", "industries": "Construction · civil engineering · infrastructure", "model": "bar" },
@@ -151,12 +151,12 @@
     { "title": "Emissions & energy", "detail": "A low-carbon ambition appears in company materials and brand artwork; no verified emissions baseline, reduction, certification or operating performance is asserted." }
   ],
   "industries": [
-    { "title": "Construction & infrastructure", "detail": "Downstream steel products may serve construction and public-infrastructure applications. Downstream production is not yet in operation." },
-    { "title": "Mining & mineral processing", "detail": "Steel materials can support equipment, plant and infrastructure needs in mining supply chains." },
-    { "title": "Energy & utilities", "detail": "Potential customer industries identified in company materials include energy and utility development." },
-    { "title": "Manufacturing & fabrication", "detail": "Steel processors, engineering firms and fabricators can further transform billet-derived products." }
+    { "title": "Construction & infrastructure", "detail": "Future manufacturers may produce rebar and structural steel for construction and public-infrastructure applications." },
+    { "title": "Mining & mineral processing", "detail": "Independent manufacturers may supply steel components and structures for mining and mineral-processing projects." },
+    { "title": "Energy & utilities", "detail": "Future steel processors may serve energy and utility projects with products suited to their specifications." },
+    { "title": "Manufacturing & fabrication", "detail": "Steel processors, engineering firms and fabricators represent separate opportunities for further downstream manufacturing." }
   ],
-  "approvalNote": "This page describes the proposed upstream concept. Technical routes, equipment, product specifications, project status and imagery require approval against current company and engineering information before publication. For an integrated iron and steel presentation, beneficiation and agglomeration are distinguished: not every ore deposit requires the same processing stages, and not every ironmaking route requires pellets. The final configuration should be established through mineralogical characterisation, metallurgical testing and technology selection.",
+  "approvalNote": "This page presents the proposed integrated iron ore mining and steel billet manufacturing investment. Further conversion into rebar, structural steel and other finished products is a separate opportunity outside its scope. Technical routes, equipment and product specifications remain subject to engineering confirmation. Beneficiation and agglomeration are route-dependent and should be established through mineralogical characterisation, metallurgical testing and technology selection.",
   "media": {
     "heroImage": "",
     "heroVideo": "",

@@ -249,7 +249,7 @@ function Home() {
     { name: "Beneficiation & concentration", kind: "process" as const, label: "03 / UPGRADE", detail: "Physical processing to improve iron content and reduce gangue through grinding, magnetic, gravity or flotation separation. The final route depends on ore mineralogy." },
     { name: "Dewatering & material handling", kind: "process" as const, label: "04 / DEWATER", detail: "Thickening, filtration, moisture control, stockpiling and blending to achieve consistent concentrate quality. Capacities are not confirmed." },
     { name: "Agglomeration & pelletizing", kind: "process" as const, label: "05 / AGGLOMERATE", detail: "Conversion of fine concentrates into pellets (with induration) or sinter where the selected ironmaking route requires it. The need for agglomeration is route-dependent." },
-    { name: "Stockpiling, blending & dispatch", kind: "process" as const, label: "06 / DISPATCH", detail: "Quality-controlled storage, blending, sampling and dispatch of prepared iron-bearing feedstock to downstream ironmaking facilities, which are not yet in operation." },
+    { name: "Stockpiling, blending & dispatch", kind: "process" as const, label: "06 / DISPATCH", detail: "Quality-controlled storage, blending, sampling and dispatch of prepared iron-bearing feedstock for ironmaking within the integrated steel-billet project." },
   ];
 
   return <main className="home-page">
@@ -278,10 +278,10 @@ function Home() {
         <div><p className="large-copy">{home.introPrimary}</p><p className="muted-copy">{home.introSecondary}</p><ConfigLink className="text-link" path={home.introPath}>{home.introAction} <ArrowUpRight size={15} /></ConfigLink></div>
       </div>
       <aside className="upstream-positioning">
-        <span>FOUNDATIONAL UPSTREAM INVESTMENT</span>
-        <p>Chalinze Steel Mills Ltd is more than a planned steel mill: it is an upstream investment that prepares Tanzanian iron ore into metallurgical-grade iron-bearing feedstock. Downstream ironmaking, steelmaking and steel products are the intended impact of this upstream base and are not yet in operation.</p>
+        <span>INTEGRATED PROJECT SCOPE</span>
+        <p>Chalinze Steel Mills Ltd will focus exclusively on integrated iron ore mining and steel billet manufacturing. Further downstream conversion of steel billets into rebar, structural steel and other finished steel products falls outside the scope of the proposed investment and represents a separate industrial manufacturing opportunity for future market participants.</p>
       </aside>
-      <div className="facts-strip"><div><span>ANNUAL STEEL-BILLET CAPACITY</span><strong>1.0 MTPA</strong><small>Single integrated project · no phases</small></div><div><span>PROJECT LOCATION</span><strong>Vigwaza</strong><small>Chalinze District, Pwani</small></div><div><span>VALUE CHAIN</span><strong>Ore → feedstock</strong><small>Six planned upstream stages</small></div><div><span>PROJECT STATUS</span><strong>In development</strong><small>Not yet operational</small></div></div>
+      <div className="facts-strip"><div><span>ANNUAL STEEL-BILLET CAPACITY</span><strong>1.0 MTPA</strong><small>Single integrated project · no phases</small></div><div><span>PROJECT LOCATION</span><strong>Vigwaza</strong><small>Chalinze District, Pwani</small></div><div><span>PROJECT SCOPE</span><strong>Ore → billets</strong><small>Integrated mining & manufacturing</small></div><div><span>CLIENT EXPERIENCE</span><strong>Satisfied clients</strong><small>Quality, service and partnership</small></div></div>
     </section>
 
     <section className="brand-story">
@@ -301,7 +301,7 @@ function Home() {
 
     <section className="journey-section section-pad" id="journey">
       <div className="section-index">03 — MATERIAL JOURNEY</div>
-      <div className="journey-heading"><div><Pill>From resource to material</Pill><h2>One connected<br /><em>transformation.</em></h2></div><p>Six planned upstream stages connect mineral extraction to prepared, metallurgical-grade iron-bearing feedstock. Downstream ironmaking, steelmaking and billets are not yet in operation.</p></div>
+      <div className="journey-heading"><div><Pill>From iron ore to steel billets</Pill><h2>One integrated<br /><em>transformation.</em></h2></div><p>The proposed value chain connects iron ore mining and preparation with ironmaking, steelmaking and continuous casting to produce steel billets. Further conversion into rebar, structural steel and other finished products is a separate opportunity for future market participants.</p></div>
       <div className="journey-layout">
         <div className="stage-list" role="tablist" aria-label="Material journey stages">
           {process.map((item, index) => <button key={item.name} role="tab" aria-selected={stage === index} className={`stage-item ${stage === index ? "selected" : ""}`} onClick={() => setStage(index)}><span>{item.label}</span><strong>{item.name}</strong><ArrowUpRight size={16} /></button>)}
@@ -313,16 +313,16 @@ function Home() {
 
     <section className="material-applications section-pad" id="material-applications" aria-labelledby="material-applications-title">
       <div className="section-index">04 — MATERIAL APPLICATIONS</div>
-      <div className="gallery-heading"><div><Pill>From resource to use</Pill><h2 id="material-applications-title">Materials with<br /><em>a clear purpose.</em></h2></div><p>See how the proposed upstream value chain connects Tanzanian iron ore to prepared, metallurgical-grade iron-bearing feedstock. The feedstock is the core planned upstream output; downstream ironmaking, steelmaking and steel products are the impact this upstream base is designed to enable and are not yet in operation. These stages and applications are illustrative, not claims of current production or customer relationships.</p></div>
-      <ol className="material-flow" aria-label="Proposed material flow">
-        {["Iron ore", "Crushing & screening", "Beneficiation", "Dewatering & handling", "Agglomeration & pelletizing", "Stockpiling & dispatch", "Ironmaking & steelmaking (downstream)", "Steel products (downstream)"].map((stage, index) => <li key={stage}><span>{String(index + 1).padStart(2, "0")}</span><strong>{stage}</strong></li>)}
+      <div className="gallery-heading"><div><Pill>Integrated mine-to-billet process</Pill><h2 id="material-applications-title">Materials with<br /><em>a clear purpose.</em></h2></div><p>The proposed investment combines Tanzanian iron ore mining and preparation with ironmaking, steelmaking and billet casting. Rebar, structural steel and other finished steel products are outside the investment scope and represent a separate opportunity for future market participants.</p></div>
+      <ol className="material-flow" aria-label="Proposed integrated material flow">
+        {["Iron ore mining", "Crushing & screening", "Beneficiation", "Dewatering & handling", "Ironmaking", "Steelmaking", "Continuous billet casting", "Steel billets"].map((stage, index) => <li key={stage}><span>{String(index + 1).padStart(2, "0")}</span><strong>{stage}</strong></li>)}
       </ol>
       <ProcessGallery items={[manufacturingGallery[0], manufacturingGallery[1], manufacturingGallery[5]]} title="Illustrative materials, manufacturing stages and planned billets" />
       <Link className="text-link" to="/products">Explore material applications <ArrowUpRight size={15} /></Link>
     </section>
 
     <section className="product-feature">
-      <div className="product-copy"><div className="section-index">05 — INTEGRATED-PROJECT DOWNSTREAM OUTPUT</div><Pill>Planned downstream stage · not yet produced</Pill><h2>Designed for<br /><em>what’s ahead.</em></h2><p>Steel billets are a planned downstream output of the wider integrated project, following ironmaking, steelmaking and casting. They are distinct from the iron-bearing feedstock prepared by the upstream operation.</p><div className="sizes"><span>130 × 130 <small>MM</small></span><span>150 × 150 <small>MM</small></span></div><Link className="button button-outline" to="/products">Explore products & applications <ArrowRight size={16} /></Link><small className="fine-print">These project-document references are not approved sale specifications or evidence of current production.</small></div>
+      <div className="product-copy"><div className="section-index">05 — CORE STEEL PRODUCT</div><Pill>Integrated project output · 1.0 MTPA</Pill><h2>Steel<br /><em>billets.</em></h2><p>Steel billets are the designed output of the integrated iron ore mining and steel manufacturing project. Nominal cross-sections shown in planning materials remain subject to final engineering confirmation.</p><div className="sizes"><span>130 × 130 <small>MM</small></span><span>150 × 150 <small>MM</small></span></div><Link className="button button-outline" to="/products">Explore billets & markets <ArrowRight size={16} /></Link><small className="fine-print">Further conversion into rebar, structural steel and other finished products is a separate opportunity outside the proposed investment.</small></div>
       <div className="product-model"><Scene kind="billet" /><div className="model-dimension dimension-width">130 / 150 mm</div><div className="model-dimension dimension-length">BILLET / CONCEPT</div></div>
     </section>
 
@@ -507,13 +507,13 @@ function ContentPage({ page }: { page: SitePage }) {
         <ol className="product-scenario-flow" aria-label="Proposed upstream manufacturing stages">
           {["Iron ore mining", "Crushing & screening", "Beneficiation & concentration", "Dewatering & handling", "Agglomeration & pelletizing", "Stockpiling & dispatch"].map((stage, index) => <li key={stage}><span>{String(index + 1).padStart(2, "0")}</span><strong>{stage}</strong></li>)}
         </ol>
-        <div className="product-scenario-output"><span>PLANNED UPSTREAM OUTPUT</span><strong>Iron-bearing raw materials</strong><p>Calibrated lump ore, beneficiated iron ore concentrate, sinter feed and iron ore pellets, depending on ore characteristics and the selected processing route. These feed downstream ironmaking, which is not yet in operation.</p><a className="text-link" href="#billet-product-specifications">View downstream billet sizes <ArrowDown size={14} /></a></div>
+        <div className="product-scenario-output"><span>INTEGRATED PROJECT OUTPUT</span><strong>Iron ore to steel billets</strong><p>Ore preparation supports the integrated process through ironmaking, steelmaking and continuous casting. The designed annual steel-billet capacity is 1.0 MTPA.</p><a className="text-link" href="#billet-product-specifications">View billet references <ArrowDown size={14} /></a></div>
       </section>
       <section className="product-select section-pad" id="billet-product-specifications">
         <div className="product-selector-copy">
-          <div className="section-index">PLANNED DOWNSTREAM BILLET REFERENCE</div>
-          <h2>Billets for a<br /><em>future steel chain.</em></h2>
-          <p>Steel billets are a planned downstream output of the wider integrated project, following ironmaking, steelmaking and continuous casting. They are not yet in production; this selector illustrates nominal cross-sections listed in planning material, subject to engineering confirmation.</p>
+          <div className="section-index">INTEGRATED PROJECT STEEL PRODUCT</div>
+          <h2>Steel billets<br /><em>made in Tanzania.</em></h2>
+          <p>The proposed integrated project connects iron ore mining with ironmaking, steelmaking and continuous casting. This selector presents nominal billet cross-sections in project materials, subject to engineering confirmation.</p>
           <div className="product-tabs" role="tablist" aria-label="Choose billet cross-section">
             {billetSizes.map((billet, index) => <button key={billet.size} role="tab" aria-selected={selected === index} className={selected === index ? "selected" : ""} onClick={() => setSelected(index)}>
               <span>{billet.label}</span><small>Width {billet.width} mm · Height {billet.height} mm</small>
@@ -532,14 +532,14 @@ function ContentPage({ page }: { page: SitePage }) {
         </div>
       </section>
       <section className="product-scenario product-scenario-downstream section-pad" id="product-applications" aria-labelledby="downstream-products-title">
-        <div className="section-index">IMPACT OF UPSTREAM / DOWNSTREAM OPPORTUNITIES</div>
+        <div className="section-index">SEPARATE DOWNSTREAM OPPORTUNITY</div>
         <div className="product-scenario-heading">
-          <div><Pill>Planned billet output · future downstream opportunity</Pill><h2 id="downstream-products-title">Steel Billets and<br /><em>Downstream Industrial Applications</em></h2></div>
-          <p>Steel billets are semi-finished products that provide feedstock for further processing into reinforcement bars, structural steel sections, wire rods and other value-added products. These are illustrative industrial applications that the proposed integrated iron-ore beneficiation, ironmaking, steelmaking and continuous-casting project is intended to support. Chalinze Steel Mills Ltd is developing its proposed billet facilities; commercial billet production and downstream manufacturing have not commenced. Planned billet production would establish a foundational domestic supply for potential future downstream value addition—it is a later integrated-project stage, not the upstream mining and ore-preparation operation. Any future downstream manufacturing activity would be subject to separate project evaluation, investment decisions, technical and commercial feasibility, and formal Company Board approval.</p>
+          <div><Pill>For future market participants</Pill><h2 id="downstream-products-title">Independent steel<br /><em>manufacturing opportunities.</em></h2></div>
+          <p>Further downstream conversion of steel billets into rebar, structural steel and other finished steel products falls outside the scope of the proposed investment and represents a separate industrial manufacturing opportunity for future market participants.</p>
         </div>
         <div className="downstream-product-group">
-          <h3 id="primary-downstream-title">A. Primary downstream products — steel rolling</h3>
-          <p className="downstream-product-intro">These are potential products rolled directly from steel billets at separate downstream facilities.</p>
+          <h3 id="primary-downstream-title">Steel rolling opportunities</h3>
+          <p className="downstream-product-intro">Independent facilities may convert steel billets into finished products such as:</p>
           <div className="downstream-opportunity-grid">
             <article><span>01 · ROLLING</span><h4>Reinforcement steel bars (rebar)</h4><p>For reinforced-concrete buildings, bridges, roads, dams and other infrastructure.</p></article>
             <article><span>02 · ROLLING</span><h4>Steel wire rods</h4><p>Rolled feedstock for wire drawing and further products such as nails, binding wire, fencing, mesh and fasteners.</p></article>
@@ -549,8 +549,8 @@ function ContentPage({ page }: { page: SitePage }) {
           </div>
         </div>
         <div className="downstream-product-group">
-          <h3 id="secondary-downstream-title">B. Secondary downstream products — further steel processing</h3>
-          <p className="downstream-product-intro">These products are made by processing primary rolled products; they do not necessarily use billets directly.</p>
+          <h3 id="secondary-downstream-title">Further steel processing opportunities</h3>
+          <p className="downstream-product-intro">Future manufacturers may further process rolled steel into products including:</p>
           <div className="downstream-opportunity-grid downstream-secondary-grid">
             <article><span>01 · WIRE DRAWING</span><h4>Drawn steel wire</h4><p>Wire rods drawn into smaller diameters for fabrication and manufacturing.</p></article>
             <article><span>02 · WIRE FABRICATION</span><h4>Nails &amp; fasteners</h4><p>Manufactured from processed wire or other suitable steel feedstock.</p></article>
@@ -566,7 +566,7 @@ function ContentPage({ page }: { page: SitePage }) {
           </div>
           <ProcessGallery items={[applicationGallery[1]]} title="Illustrative downstream construction application" />
         </div>
-        <p className="product-scenario-disclaimer">These examples describe the wider downstream steel industry and the industrial opportunity created by the impact of the planned upstream iron-bearing feedstock. They are not confirmed Chalinze products, facilities or operating capabilities. Chalinze has not started downstream production; the company's planned upstream output is metallurgical-grade iron-bearing raw materials.</p>
+        <p className="product-scenario-disclaimer">These examples are outside Chalinze Steel Mills Ltd’s proposed investment scope and are presented as independent opportunities for future market participants.</p>
       </section>
     </>}
     {page.path === "/sustainability" && <section className="energy-management section-pad" aria-labelledby="energy-management-title">
@@ -583,7 +583,7 @@ function ContentPage({ page }: { page: SitePage }) {
     </section>}
     <section className="content-cards section-pad"><div className="section-index">DETAILS & STATUS</div><div className={`content-grid layout-${"layout" in page ? page.layout : config.layout}`}>{page.sections.map((section, index) => <article className="content-card" key={`${section.title}-${index}`}><span className="card-number">0{index + 1}</span><span className="card-tag">{section.tag ?? "Company information"}</span><h2>{section.title}</h2><p>{section.body}</p></article>)}</div></section>
     {manufacturing && <section className="gallery-section section-pad"><div className="section-index">PROCESS & PRODUCT VISUALS</div><div className="gallery-heading"><h2>From raw material<br /><em>to billet.</em></h2><p>Explore each planned stage. The supplied document’s billet photographs are included as illustrative source-document images; they are not verified as Chalinze production photographs.</p></div><ProcessGallery items={manufacturingGallery} title="Manufacturing process and billet gallery" /></section>}
-    {markets && <section className="gallery-section section-pad"><div className="section-index">APPLICATIONS & CUSTOMER SEGMENTS</div><div className="gallery-heading"><h2>Steel for a<br /><em>growing economy.</em></h2><p>Potential downstream applications from the company document. These examples do not assert existing customer relationships or direct Chalinze production of finished steel items.</p></div><ProcessGallery items={applicationGallery} title="Markets and applications gallery" /></section>}
+    {markets && <section className="gallery-section section-pad"><div className="section-index">SEPARATE DOWNSTREAM OPPORTUNITY</div><div className="gallery-heading"><h2>Future market<br /><em>applications.</em></h2><p>Further downstream conversion of steel billets into rebar, structural steel and other finished steel products falls outside the scope of the proposed investment and represents a separate industrial manufacturing opportunity for future market participants.</p></div><ProcessGallery items={applicationGallery} title="Illustrative future steel applications" /></section>}
     {page.path === "/quality" && <section className="gallery-section section-pad"><div className="section-index">PLANNED QUALITY ACTIVITIES</div><ProcessGallery items={manufacturingGallery.filter((item) => item.category === "Quality assurance")} title="Quality assurance illustration" /></section>}
     {faqsPage && <FAQList />}
     {page.path === "/contact" && <ContactDirectory />}

@@ -21,7 +21,20 @@ Add secrets in **GitHub → repository → Settings → Secrets and variables �
 
 ### Cloudflare Workers
 
-Add `CLOUDFLARE_API_TOKEN` with permission to deploy Workers and apply D1 migrations in the account configured in `wrangler.jsonc`. The account ID and D1 database ID in that file must belong to the same account. If moving to another account, create and verify its D1 database first, then update both IDs before enabling this deployment.
+For Cloudflare Workers Builds, use these project settings:
+
+| Setting | Value |
+| --- | --- |
+| Root directory | `/` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Build variables | None required; `.node-version` pins Node.js to `22.23.4` |
+
+The Workers Builds connection must deploy to the account configured in `wrangler.jsonc` (`4e18d12872606a1eb2e4e89c6391be8d`). If deployment reports an `account_id` mismatch, reconnect or authorize Workers Builds with an identity that can deploy to this account; do not change the configured account ID unless intentionally moving the Worker and its D1 data. Keep any API token in Cloudflare's protected connection settings, not in the repository or chat.
+
+`wrangler.jsonc` already provides the Worker variable `ADMIN_EMAIL`. Worker variables/secrets are separate from build variables. If the destination D1 database has no administrator yet, set the `ADMIN_PASSWORD` Worker secret securely with `npx wrangler secret put ADMIN_PASSWORD`; it is only needed to bootstrap the first admin. Do not add it as a build variable. This repository configures the top-level production Worker only; a separate Preview or staging environment needs its own Worker and correctly scoped resources before enabling deployment there.
+
+For the GitHub Actions deployment, add `CLOUDFLARE_API_TOKEN` with permission to deploy Workers and apply D1 migrations in the account configured in `wrangler.jsonc`. The account ID and D1 database ID in that file must belong to the same account. If moving to another account, create and verify its D1 database first, then update both IDs before enabling this deployment.
 
 If the token is absent, Cloudflare deployment is skipped with a workflow notice. If it is present but lacks permissions or the configured resources do not exist, the job fails so the problem is visible.
 
