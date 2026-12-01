@@ -37,7 +37,7 @@ export const manufacturingGallery: readonly GalleryItem[] = [
   {
     title: "Steelmaking",
     category: "Steel production",
-    description: "Electric Arc Furnace steelmaking is part of the proposed process. Furnace capacity, design, supplier and commissioning status remain unconfirmed.",
+    description: "Electric Arc Furnace steelmaking is part of the proposed process. Equipment sizing, design, supplier and commissioning status remain unconfirmed.",
     technical: "This conceptual furnace illustration is not a photograph or representation of installed company equipment.",
     status: "Planned process",
     alt: "Conceptual electric steelmaking vessel with a restrained molten-steel glow.",

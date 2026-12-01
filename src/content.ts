@@ -166,8 +166,8 @@ export const faqs = [
     answer: "The planned manufacturing project is identified in the Vigwaza area near Vigwaza Dry Port, Chalinze District, Pwani Region. It is separate from the Dar es Salaam corporate contact office; an exact site address was not supplied.",
   },
   {
-    question: "What is the approved production capacity?",
-    answer: "Current planning material lists a proposed Phase 1 capacity of 1,000,000 tonnes per annum (1.0 MTPA), while an earlier project diagram states 1.2 million TPA. The approved capacity basis remains unresolved.",
+    question: "What is the planned steel-billet production capacity?",
+    answer: "The proposed integrated project is designed for a total annual steel-billet capacity of 1,000,000 tonnes (1.0 MTPA). It is one integrated development with no phases; commercial production has not commenced.",
   },
   {
     question: "Which ironmaking technology will the project use?",
@@ -200,7 +200,7 @@ export const pages: SitePage[] = [
     sections: [
       { title: "Project scope", body: "The integrated project concept connects iron ore mining, handling, preparation and quality-controlled feedstock with downstream ironmaking, steelmaking and continuous casting. Upstream operations establish the mineral-to-feedstock foundation; downstream stages and billet production remain planned elements of the wider project, not current operations.", tag: "Proposed integrated development" },
       { title: "Planned site", body: "The project is identified in Vigwaza, Chalinze District, Pwani Region, near the Vigwaza Dry Port. Road and MGR/SGR rail corridors are discussed as connectivity context; exact site boundaries and a confirmed rail connection are not supplied.", tag: "Planned location · Vigwaza" },
-      { title: "Phase 1 & expansion", body: "Current planning material proposes a Phase 1 steel-billet capacity of 1,000,000 tonnes per annum (1.0 MTPA), while an earlier project diagram states 1.2 million TPA. The approved capacity basis remains unresolved. These are planning references, not installed or operating capacity.", tag: "Proposed downstream capacity · basis unresolved" },
+      { title: "Total steel-billet capacity", body: "The proposed integrated project is designed for a total annual steel-billet capacity of 1,000,000 tonnes (1.0 MTPA). It is one integrated development with no phases; commercial production has not commenced.", tag: "Single integrated development · no phases" },
       { title: "Raw materials", body: "Tanzanian ROM iron ore is identified as the planned primary input. The company narrative associates the ore resource with GYPSUM Plus Mines Ltd. Specific mine permits, assay data, reserves, supply quantities and commercial agreements are not included.", tag: "Supply evidence not supplied" },
       { title: "Utilities & services", body: "The document’s design-basis table lists national-grid hydropower as primary electricity, natural-gas captive generation as backup/support, recycled process water with make-up supply, an on-site oxygen plant and compressor station, limestone and dolomite fluxes, closed-loop cooling, and heat recovery where feasible. These are planned design-basis items, not verified installed services.", tag: "Proposed utility basis" },
       { title: "Roadmap & readiness", body: "Development areas include engineering, environmental/regulatory approvals, financing, EPC, installation, testing, commissioning and operational readiness. The document does not provide independently verified dates or completed milestones.", tag: "No approved progress dates" },
@@ -214,19 +214,19 @@ export const pages: SitePage[] = [
     sections: [
       { title: "Upstream process overview", body: "The upstream chain covers mining, crushing and screening, route-dependent beneficiation, dewatering and material handling, optional agglomeration, then stockpiling, blending and dispatch of prepared iron-bearing feedstock.", tag: "Foundational planned scope" },
       { title: "Process status", body: "The manufacturing line is a development concept. The supplied files do not establish that the proposed plant, process lines or equipment are installed or operating.", tag: "Not an operating facility claim" },
-      { title: "Design dependencies", body: "Beneficiation depends on mineralogical characterisation and metallurgical testing. Agglomeration is not required for every ore or ironmaking route. The selected downstream ironmaking technology and proposed billet capacity also require confirmation.", tag: "Open engineering decisions" },
+      { title: "Design dependencies", body: "Beneficiation depends on mineralogical characterisation and metallurgical testing. Agglomeration is not required for every ore or ironmaking route. The selected downstream ironmaking technology and plant configuration require technical confirmation.", tag: "Open engineering decisions" },
     ],
   },
   {
     path: "/technology",
     title: "From mineral to material.",
     eyebrow: "Manufacturing process",
-    summary: "Explore six proposed upstream stages from run-of-mine ore to prepared iron-bearing feedstock. Downstream ironmaking, steelmaking and billets are the intended integrated-project impact; route selection, capacity and equipment remain subject to technical confirmation.",
+    summary: "Explore six proposed upstream stages from run-of-mine ore to prepared iron-bearing feedstock. The integrated project is designed for 1.0 MTPA of steel billets per annum with no phases; the ironmaking route and equipment remain subject to technical confirmation.",
     sections: [
       { title: "Mining, crushing & screening", body: "Run-of-mine ore is extracted, crushed and screened into controlled particle sizes for the selected processing route. Mine details, throughput and product-size targets are not supplied.", tag: "Upstream · planned" },
       { title: "Beneficiation & concentration", body: "Grinding and suitable separation methods may improve iron content and reduce gangue. Mineralogical characterisation and metallurgical testing must determine the route; no recovery or concentrate grade is claimed.", tag: "Route to confirm" },
       { title: "Dewatering & agglomeration", body: "Concentrate may be thickened, filtered and blended. Pelletizing or sintering is conditional: not every deposit or ironmaking technology requires the same agglomeration stage.", tag: "Route-dependent" },
-      { title: "Downstream process boundary", body: "Prepared feedstock may supply later ironmaking, steelmaking and continuous casting to produce billets. Project materials describe differing ironmaking routes; technology, configuration and capacity remain unresolved.", tag: "Integrated-project impact · not operating" },
+      { title: "Downstream process boundary", body: "Prepared feedstock may supply later ironmaking, steelmaking and continuous casting to produce billets. The integrated project is designed for 1.0 MTPA of steel billets per annum, with no phases. The ironmaking route and plant configuration remain subject to technical confirmation.", tag: "Integrated-project impact · not operating" },
     ],
   },
   {
@@ -236,7 +236,7 @@ export const pages: SitePage[] = [
     summary: "Upstream iron-bearing feedstock is the project's raw-material foundation. Planned downstream steel billets and examples such as rebar, wire rod and structural sections describe the integrated project's potential impact—not products currently manufactured by Chalinze.",
     sections: [
       { title: "Upstream raw-material outputs", body: "Depending on ore characteristics and the selected route, upstream preparation may produce calibrated lump ore, beneficiated iron-ore concentrate, sinter feed or iron-ore pellets. The project's feedstock specifications and route have not been confirmed.", tag: "Planned upstream output · specifications pending" },
-      { title: "Steel billets — integrated-project downstream", body: "Planning materials identify steel billets as a proposed downstream output after ironmaking, steelmaking and continuous casting. Two nominal cross-sections (130 × 130 mm and 150 × 150 mm) appear in project materials; final specifications and the approved capacity basis remain unresolved.", tag: "Planned downstream output · not in production" },
+      { title: "Steel billets — integrated-project downstream", body: "Steel billets are the planned downstream output after ironmaking, steelmaking and continuous casting. The integrated project is designed for a total annual capacity of 1.0 MTPA, with no phases. Two nominal cross-sections (130 × 130 mm and 150 × 150 mm) appear in project materials; final product specifications remain subject to confirmation.", tag: "Planned downstream output · not in production" },
       { title: "Primary downstream products — steel rolling", body: "At separate downstream facilities, billets may be rolled into reinforcement bars, structural steel sections, wire rods, round bars, and flat or square bars. These examples show potential industrial applications of the integrated project; they are not confirmed Chalinze products or facilities.", tag: "Illustrative downstream applications" },
       { title: "Secondary downstream products — further processing", body: "Primary rolled products may be processed further into drawn wire, nails, binding wire, fencing, welded wire mesh and fasteners. These examples illustrate broader downstream value addition; they do not necessarily use billets directly and are not confirmed Chalinze manufacturing commitments.", tag: "Further processing · industry opportunity" },
     ],
@@ -314,7 +314,7 @@ export const pages: SitePage[] = [
     eyebrow: "Project roadmap",
     summary: "The development roadmap covers upstream resource and processing definition alongside the later integrated downstream project stages; approvals, financing, engineering and readiness remain to be confirmed.",
     sections: [
-      { title: "Engineering & technical development", body: "Project definition, process route selection, plant design and technical partnerships are identified as development activities. The capacity and ironmaking route need formal resolution.", tag: "Stage — no completion date supplied" },
+      { title: "Engineering & technical development", body: "Project definition, plant design and technical partnerships are identified as development activities. The integrated project is designed for a total annual steel-billet capacity of 1.0 MTPA with no phases; the ironmaking route remains subject to technical confirmation.", tag: "Stage — no completion date supplied" },
       { title: "Environmental & regulatory approvals", body: "The document describes environmental and social assessment, management planning, stakeholder engagement, regulatory compliance and monitoring. No approvals or permits are evidenced here.", tag: "Approval status not supplied" },
       { title: "Financing & investment", body: "Financing discussions and investment structure development are roadmap themes. No funding amount, close, investor commitment or financing date is claimed.", tag: "Status not supplied" },
       { title: "EPC & implementation", body: "EPC delivery, construction planning, site infrastructure, equipment procurement and installation are identified as implementation stages. No construction progress is independently verified.", tag: "Status not supplied" },
@@ -354,7 +354,7 @@ export const pages: SitePage[] = [
       { title: "Upstream output & downstream products", body: "The upstream objective is to prepare iron-bearing materials such as calibrated lump ore, concentrate, sinter feed or pellets, depending on ore and process selection. Billets are described in planning material as a later integrated-project output; finished bars and other rolled products are illustrative downstream applications.", tag: "See Products" },
       { title: "Markets & supply", body: "Rolling mills and industries such as construction, infrastructure, energy, mining and manufacturing are potential downstream applications. They are not confirmed customers or active supply territories.", tag: "See Markets" },
       { title: "Contact & office", body: "Telephone, WhatsApp, CEO email, postal address and office hours are listed on the Contact page. Confirm the office address before visiting.", tag: "See Contact" },
-      { title: "Technical decisions", body: "The production capacity and ironmaking route are unresolved in the source. The public website identifies both conflicts rather than presenting a single unconfirmed answer.", tag: "See Project" },
+      { title: "Technical decisions", body: "The total planned steel-billet capacity is 1.0 MTPA per annum for one integrated development with no phases. The ironmaking route remains subject to technical confirmation.", tag: "Capacity confirmed · route pending" },
     ],
   },
   {

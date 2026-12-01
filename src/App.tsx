@@ -281,7 +281,7 @@ function Home() {
         <span>FOUNDATIONAL UPSTREAM INVESTMENT</span>
         <p>Chalinze Steel Mills Ltd is more than a planned steel mill: it is an upstream investment that prepares Tanzanian iron ore into metallurgical-grade iron-bearing feedstock. Downstream ironmaking, steelmaking and steel products are the intended impact of this upstream base and are not yet in operation.</p>
       </aside>
-      <div className="facts-strip"><div><span>PROPOSED PHASE 1 CAPACITY</span><strong>1.0 MTPA</strong><small>Earlier diagram: 1.2 MTPA · basis unresolved</small></div><div><span>PROJECT LOCATION</span><strong>Vigwaza</strong><small>Chalinze District, Pwani</small></div><div><span>VALUE CHAIN</span><strong>Ore → feedstock</strong><small>Six planned upstream stages</small></div><div><span>PROJECT STATUS</span><strong>In development</strong><small>Not yet operational</small></div></div>
+      <div className="facts-strip"><div><span>ANNUAL STEEL-BILLET CAPACITY</span><strong>1.0 MTPA</strong><small>Single integrated project · no phases</small></div><div><span>PROJECT LOCATION</span><strong>Vigwaza</strong><small>Chalinze District, Pwani</small></div><div><span>VALUE CHAIN</span><strong>Ore → feedstock</strong><small>Six planned upstream stages</small></div><div><span>PROJECT STATUS</span><strong>In development</strong><small>Not yet operational</small></div></div>
     </section>
 
     <section className="brand-story">

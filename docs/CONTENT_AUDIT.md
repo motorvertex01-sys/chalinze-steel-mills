@@ -5,7 +5,7 @@
 | Source | Use |
 |---|---|
 | `WEBSITE _DOCS_ Chalinze Steel Mills Ltd.docx` | Primary source for the company and project copy, contact information, product dimensions, proposed process, markets, infrastructure, quality, HSEC/ESG, partnerships, development and people topics. The site paraphrases this material and identifies unverified plans as plans. |
-| `WEBSITE _FINAL Reviews.pdf/.docx` | Final website review brief covering corporate identity, the proposed 1.0 MTPA Phase 1 basis, Vigwaza location, infrastructure, investment, ESG and gender inclusion. Conflicting source figures and unverified connections remain qualified. |
+| `WEBSITE _FINAL Reviews.pdf/.docx` | Final website review brief covering corporate identity, the 1.0 MTPA total capacity for a single integrated development with no phases, Vigwaza location, infrastructure, investment, ESG and gender inclusion. |
 | `LOGO _ Chalinze Steel Mills Ltd -approved.pdf` | Approved logo artwork. The source PDF is retained in `public/assets/brand/`; the site uses optimized WebP derivatives and a Three.js 3D presentation of the mark. |
 | Supplied Chalinze Steel Mills HTML design reference and saved rendered resource | Reviewed only as design/source-reference material. Its enquiry form was disabled; unsupported claims from it are not treated as verified company facts. |
 
@@ -18,7 +18,7 @@ The Company page is limited to the company’s identity, ownership, stated visio
 | Source topics | Website coverage |
 |---|---|
 | Company overview, group relationship, vision, mission and objectives | Company |
-| Project rationale, scope, location, phases, raw materials and utilities | Project |
+| Project rationale, scope, location, capacity, raw materials and utilities | Project |
 | ROM ore, beneficiation, ironmaking, steelmaking, casting and dispatch | Manufacturing and Manufacturing Process |
 | Billet product portfolio, uses, dimensions and unspecified technical data | Products |
 | Testing, process monitoring, metallurgical analysis and inspection | Quality |
@@ -54,7 +54,7 @@ The integrated `/manufacturing` experience presents the planned production journ
 
 Authorized administrators can edit and preview a manufacturing draft at `/admin`, save it without changing the public version, and publish it after review. Draft saves and publication are included in the audit history. Uploaded manufacturing media must be company-approved: JPEG/PNG/WebP images up to 5 MB and MP4/WebM video up to 30 MB. Images may be assigned to the hero or a production stage; hero video is muted and loops. Uploaded assets are stored in the configured data directory with profile portraits. Back up that directory and use persistent storage in production.
 
-No approved facility photographs or video were provided for this implementation. Until the company supplies approved material and confirms its use, the public experience uses conceptual 3D scenes and does not imply they depict the actual Chalinze facility. Review the process-route, capacity, product-dimension, source-image and project-status caveats below before publishing any content changes.
+No approved facility photographs or video were provided for this implementation. Until the company supplies approved material and confirms its use, the public experience uses conceptual 3D scenes and does not imply they depict the actual Chalinze facility. Review the process-route, product-dimension, source-image and project-status caveats below before publishing any content changes.
 
 ## Contact register transcribed from the company document
 
@@ -71,15 +71,15 @@ No approved facility photographs or video were provided for this implementation.
 
 The office and planned manufacturing project location are separate places and are labelled separately. The existing map links resolve to the Exchange Tower pin (approximately -6.776874, 39.263274) and the Vigwaza project pin (approximately -6.825773, 38.420857); these company-supplied pins were approved for display. The project pin is explicitly labelled as planned, not as an operating plant. The exact site address and current contact details still require company confirmation. The `sales@chalinzesteelmills.co.tz` address appears only in the design reference and is not published as a confirmed company contact.
 
-## Conflicts and unsupported claims withheld
+## Project qualifications and unsupported claims withheld
 
-1. **Capacity:** Current planning material and the final website review identify a proposed Phase 1 basis of 1,000,000 tonnes per annum (1.0 MTPA), with a possible later expansion. An earlier project diagram gives 1.2 million tonnes per annum. Public copy presents 1.0 MTPA as proposed and retains the discrepancy caveat; the approved basis remains unresolved.
+1. **Capacity:** The integrated project is designed for a total annual steel-billet capacity of 1,000,000 tonnes (1.0 MTPA). It is a single development with no phases.
 2. **Ironmaking:** The main narrative describes natural-gas direct reduced iron (DRI); another process diagram says electric ironmaking. No selected route is asserted.
 3. **Address:** The two headquarters descriptions differ. Both the conflict and requested verification are disclosed on Contact.
 4. **Location:** Vigwaza Dry Port/area is a planned project location and not the Dar es Salaam office. Confirm the exact site boundary and pin.
 5. **Status:** The design reference is not evidence of an operating facility. No production, construction, commissioning, availability or secured project-milestone status is claimed.
 6. **Products:** Billets are the planned principal product. Reinforcement bars, coils and sheets shown in the design reference are not represented as direct company products. Reinforcement imagery appears only as a labelled downstream illustration.
-7. **Certifications and capacity claims:** Unsupported reference-only ISO/certification statements and placeholder capacity figures are not repeated.
+7. **Certifications:** Unsupported reference-only ISO/certification statements and placeholder claims are not repeated.
 8. **Brand wording:** “Low-carbon” appears as wording in the approved mark and company ambition; no measured carbon intensity, certification or verified emissions reduction is claimed.
 9. **Contact details:** The unverified sales email and placeholder street address shown in the design reference are excluded from the approved contact list.
 
@@ -97,7 +97,7 @@ The saved design-reference package also includes third-party pictures whose sour
 
 ## Publication checklist
 
-- Obtain an authorized decision on Phase 1/expansion capacity and ironmaking route.
+- Confirm the ironmaking route.
 - Confirm office address spelling/floor/street/district and all contact channels, hours, and map pins.
 - Confirm the planned project-site description, official region naming and exact site pin.
 - Approve the 130 × 130 mm and 150 × 150 mm nominal product cross-sections and provide length, grade, chemistry, tolerance, standards, availability and commercial terms if they may be published.

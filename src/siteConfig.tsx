@@ -54,7 +54,7 @@ export function createDefaultSiteConfig(): SiteConfig {
       introEyebrow: "01 — THE OPPORTUNITY",
       introHeadline: "From Tanzanian ore\nto prepared feedstock.",
       introPrimary: "Chalinze Steel Mills Ltd is developing a proposed integrated ROM iron ore-to-steel manufacturing project at Vigwaza Area, Chalinze District, Pwani Region, Tanzania. The project begins with iron ore mining and preparation, and is planned to integrate beneficiation, ironmaking, steelmaking and continuous casting to produce steel billets. Commercial billet production and downstream manufacturing have not commenced. Planned steel billets are intended to provide feedstock for potential future downstream manufacturing and value addition across various industrial sectors.",
-      introSecondary: "A proposed Phase 1 capacity of 1.0 MTPA appears in current planning material; an earlier project diagram states 1.2 MTPA. The approved capacity basis remains unresolved.",
+      introSecondary: "The proposed integrated project is designed for a total annual steel-billet capacity of 1,000,000 tonnes (1.0 MTPA). It is one integrated development with no phases; commercial production has not commenced.",
       introAction: "Meet the company", introPath: "/company",
       brandEyebrow: "02 — THE APPROVED COMPANY MARK",
       brandLabel: "From Tanzanian minerals to iron-bearing materials",
