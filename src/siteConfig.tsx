@@ -40,7 +40,7 @@ export function createDefaultSiteConfig(): SiteConfig {
     version: 1,
     theme: { accent: "#C69A45", background: "#F3F5F7", panel: "#FFFFFF", headingFont: "Manrope", bodyFont: "Inter", bodyFontSize: 15 },
     header: {
-      layout: "stacked", height: 170, logoSize: 70, brandSize: 13, shadowBlur: 26,
+      layout: "stacked", height: 100, logoSize: 70, brandSize: 13, shadowBlur: 26,
       lightBackground: "#172B40", lightText: "#F3F5F7",
       darkBackground: "#F3F5F7", darkText: "#172B40",
     },
