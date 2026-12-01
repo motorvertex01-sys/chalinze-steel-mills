@@ -1,0 +1,186 @@
+name: Validate and deploy
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chalinze-deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run typecheck:worker
+      - run: npm test
+      - run: npm run build
+      - run: docker compose config --quiet
+      - name: Build the portable container
+        run: docker build --tag chalinze-steel-mills:ci .
+
+  deploy-cloudflare:
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Check Cloudflare deployment credentials
+        id: cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Cloudflare deployment skipped; add the CLOUDFLARE_API_TOKEN repository secret to enable it."
+          fi
+      - name: Apply pending D1 migrations
+        if: steps.cloudflare.outputs.configured == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx wrangler d1 migrations apply chalinze-steel-mills --remote
+      - name: Deploy Cloudflare Worker
+        if: steps.cloudflare.outputs.configured == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx wrangler deploy
+
+  deploy-cpanel:
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check cPanel deployment settings
+        id: cpanel
+        env:
+          CPANEL_SSH_HOST: ${{ secrets.CPANEL_SSH_HOST }}
+          CPANEL_SSH_PORT: ${{ secrets.CPANEL_SSH_PORT }}
+          CPANEL_SSH_USER: ${{ secrets.CPANEL_SSH_USER }}
+          CPANEL_SSH_PRIVATE_KEY: ${{ secrets.CPANEL_SSH_PRIVATE_KEY }}
+          CPANEL_SSH_KNOWN_HOSTS: ${{ secrets.CPANEL_SSH_KNOWN_HOSTS }}
+          CPANEL_APP_DIR: ${{ secrets.CPANEL_APP_DIR }}
+          CPANEL_NODE_ACTIVATE: ${{ secrets.CPANEL_NODE_ACTIVATE }}
+        run: |
+          if [ -z "$CPANEL_SSH_HOST" ] || [ -z "$CPANEL_SSH_PORT" ] || [ -z "$CPANEL_SSH_USER" ] || [ -z "$CPANEL_SSH_PRIVATE_KEY" ] || [ -z "$CPANEL_SSH_KNOWN_HOSTS" ] || [ -z "$CPANEL_APP_DIR" ] || [ -z "$CPANEL_NODE_ACTIVATE" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::cPanel deployment skipped; configure all CPANEL_* repository secrets to enable it."
+            exit 0
+          fi
+          case "$CPANEL_SSH_PORT" in
+            *[!0-9]*|'') echo "::error::CPANEL_SSH_PORT must be numeric."; exit 1 ;;
+          esac
+          echo "configured=true" >> "$GITHUB_OUTPUT"
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$CPANEL_SSH_PRIVATE_KEY" > "$HOME/.ssh/cpanel_deploy_key"
+          printf '%s\n' "$CPANEL_SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/cpanel_deploy_key" "$HOME/.ssh/known_hosts"
+          ssh-keygen -y -f "$HOME/.ssh/cpanel_deploy_key" > /dev/null
+      - name: Update and restart the cPanel Node.js app
+        if: steps.cpanel.outputs.configured == 'true'
+        env:
+          CPANEL_SSH_HOST: ${{ secrets.CPANEL_SSH_HOST }}
+          CPANEL_SSH_PORT: ${{ secrets.CPANEL_SSH_PORT }}
+          CPANEL_SSH_USER: ${{ secrets.CPANEL_SSH_USER }}
+          CPANEL_APP_DIR: ${{ secrets.CPANEL_APP_DIR }}
+          CPANEL_NODE_ACTIVATE: ${{ secrets.CPANEL_NODE_ACTIVATE }}
+        run: |
+          APP_DIR_B64="$(printf '%s' "$CPANEL_APP_DIR" | base64 --wrap=0)"
+          NODE_ACTIVATE_B64="$(printf '%s' "$CPANEL_NODE_ACTIVATE" | base64 --wrap=0)"
+          ssh \
+            -i "$HOME/.ssh/cpanel_deploy_key" \
+            -p "$CPANEL_SSH_PORT" \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            "$CPANEL_SSH_USER@$CPANEL_SSH_HOST" \
+            "APP_DIR_B64=$APP_DIR_B64 NODE_ACTIVATE_B64=$NODE_ACTIVATE_B64 bash -s" <<'REMOTE'
+          set -euo pipefail
+          APP_DIR="$(printf '%s' "$APP_DIR_B64" | base64 --decode)"
+          NODE_ACTIVATE="$(printf '%s' "$NODE_ACTIVATE_B64" | base64 --decode)"
+          cd "$APP_DIR"
+          git pull --ff-only origin master
+          source "$NODE_ACTIVATE"
+          npm ci
+          npm run build
+          mkdir -p tmp
+          touch tmp/restart.txt
+          REMOTE
+
+  deploy-docker-server:
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Docker server deployment settings
+        id: docker
+        env:
+          DOCKER_SSH_HOST: ${{ secrets.DOCKER_SSH_HOST }}
+          DOCKER_SSH_PORT: ${{ secrets.DOCKER_SSH_PORT }}
+          DOCKER_SSH_USER: ${{ secrets.DOCKER_SSH_USER }}
+          DOCKER_SSH_PRIVATE_KEY: ${{ secrets.DOCKER_SSH_PRIVATE_KEY }}
+          DOCKER_SSH_KNOWN_HOSTS: ${{ secrets.DOCKER_SSH_KNOWN_HOSTS }}
+          DOCKER_APP_DIR: ${{ secrets.DOCKER_APP_DIR }}
+        run: |
+          if [ -z "$DOCKER_SSH_HOST" ] || [ -z "$DOCKER_SSH_PORT" ] || [ -z "$DOCKER_SSH_USER" ] || [ -z "$DOCKER_SSH_PRIVATE_KEY" ] || [ -z "$DOCKER_SSH_KNOWN_HOSTS" ] || [ -z "$DOCKER_APP_DIR" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Docker server deployment skipped; configure all DOCKER_SSH_* and DOCKER_APP_DIR repository secrets to enable it."
+            exit 0
+          fi
+          case "$DOCKER_SSH_PORT" in
+            *[!0-9]*|'') echo "::error::DOCKER_SSH_PORT must be numeric."; exit 1 ;;
+          esac
+          echo "configured=true" >> "$GITHUB_OUTPUT"
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$DOCKER_SSH_PRIVATE_KEY" > "$HOME/.ssh/docker_deploy_key"
+          printf '%s\n' "$DOCKER_SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/docker_deploy_key" "$HOME/.ssh/known_hosts"
+          ssh-keygen -y -f "$HOME/.ssh/docker_deploy_key" > /dev/null
+      - name: Pull the commit and restart the Docker app
+        if: steps.docker.outputs.configured == 'true'
+        env:
+          DOCKER_SSH_HOST: ${{ secrets.DOCKER_SSH_HOST }}
+          DOCKER_SSH_PORT: ${{ secrets.DOCKER_SSH_PORT }}
+          DOCKER_SSH_USER: ${{ secrets.DOCKER_SSH_USER }}
+          DOCKER_APP_DIR: ${{ secrets.DOCKER_APP_DIR }}
+        run: |
+          APP_DIR_B64="$(printf '%s' "$DOCKER_APP_DIR" | base64 --wrap=0)"
+          ssh \
+            -i "$HOME/.ssh/docker_deploy_key" \
+            -p "$DOCKER_SSH_PORT" \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            "$DOCKER_SSH_USER@$DOCKER_SSH_HOST" \
+            "APP_DIR_B64=$APP_DIR_B64 bash -s" <<'REMOTE'
+          set -euo pipefail
+          APP_DIR="$(printf '%s' "$APP_DIR_B64" | base64 --decode)"
+          cd "$APP_DIR"
+          git pull --ff-only origin master
+          docker compose up --build --detach --remove-orphans --wait --wait-timeout 120
+          docker compose ps
+          REMOTE

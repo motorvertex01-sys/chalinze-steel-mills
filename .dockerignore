@@ -1,0 +1,12 @@
+.git
+.github
+.playwright-mcp
+.wrangler
+backups
+data
+dist
+node_modules
+src/leadership
+.env
+.env.*
+!.env.example

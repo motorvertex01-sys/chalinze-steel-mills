@@ -1,0 +1,18 @@
+services:
+  web:
+    build: .
+    image: chalinze-steel-mills:local
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "4173"
+      DATA_DIRECTORY: /var/lib/chalinze-steel-mills
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@chalinze.co.tz}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    ports:
+      - "${APP_PORT:-4173}:4173"
+    volumes:
+      - app-data:/var/lib/chalinze-steel-mills
+
+volumes:
+  app-data:

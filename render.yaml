@@ -4,7 +4,7 @@ services:
     env: node
     plan: starter
     region: singapore
-    autoDeployTrigger: commit
+    autoDeployTrigger: checksPass
     healthCheckPath: /healthz
     buildCommand: npm ci && npm run build
     startCommand: npm start

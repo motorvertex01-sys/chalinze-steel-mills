@@ -10,6 +10,8 @@ The Worker serves the Vite SPA and implements the existing public and admin API 
 
 For Namecheap domain/DNS setup or a separate cPanel/VPS deployment, see the [Namecheap setup and deployment guide](./docs/NAMECHEAP_DEPLOYMENT_GUIDE.md). It documents the current D1-to-Node data migration limitation and warns against switching production before verifying imported content and media.
 
+For CI checks and automated deployment to Cloudflare, Render, cPanel, and Docker-compatible servers, see the [deployment setup guide](./docs/DEPLOYMENT.md). Provider credentials are configured as GitHub repository secrets, never committed to the project.
+
 ### Configure D1
 
 ```powershell
