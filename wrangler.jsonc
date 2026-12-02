@@ -2,6 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "chalinze-steel-mills",
   "account_id": "4e18d12872606a1eb2e4e89c6391be8d",
+  "workers_dev": true,
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-05",
   "compatibility_flags": ["nodejs_compat"],
